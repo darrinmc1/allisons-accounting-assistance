@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server"
 import { Resend } from "resend"
+import { saveToHq } from "@/lib/hq-subscribe"
 
 const resend = process.env.RESEND_API_KEY
   ? new Resend(process.env.RESEND_API_KEY)
@@ -8,13 +9,31 @@ const resend = process.env.RESEND_API_KEY
 export async function POST(request: Request) {
   try {
     const body = await request.json()
-    const { email } = body
+    const { email, source, website } = body
+
+    // Honeypot: bots fill the hidden field. Pretend it worked.
+    if (typeof website === "string" && website.trim() !== "") {
+      return NextResponse.json({ success: true })
+    }
 
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return NextResponse.json(
         { error: "Valid email address is required" },
         { status: 400 },
       )
+    }
+
+    // Popup signups are saved to HQ for this site only. No welcome email is sent: any email we send
+    // must carry a working unsubscribe and pass the global email_suppressions check first.
+    if (source === "popup") {
+      const saved = await saveToHq("allisons", email, "popup")
+      if (!saved) {
+        return NextResponse.json(
+          { error: "We couldn't save your email just now. Please try again." },
+          { status: 502 },
+        )
+      }
+      return NextResponse.json({ success: true })
     }
 
     // If Resend is configured, send a welcome / confirmation email
