@@ -1,5 +1,13 @@
 import { NextResponse } from "next/server"
 import { Resend } from "resend"
+import {
+  assertCanEmail,
+  brandedFrom,
+  cleanEmail,
+  emailFooter,
+  listUnsubscribeHeaders,
+  siteOrigin,
+} from "@/lib/email/unsubscribe"
 
 const resend = process.env.RESEND_API_KEY
   ? new Resend(process.env.RESEND_API_KEY)
@@ -24,13 +32,21 @@ export async function POST(request: Request) {
       )
     }
 
-    const from = process.env.RESEND_FROM_EMAIL || "noreply@allisonsaccounting.com"
-
+    const email = cleanEmail(to)
+    if (!email) {
+      return NextResponse.json({ error: "A valid email address is required" }, { status: 400 })
+    }
+    if (!(await assertCanEmail(email))) {
+      return NextResponse.json({ error: "That address cannot be emailed just now." }, { status: 403 })
+    }
+    const origin = siteOrigin()
+    const footer = emailFooter(origin, email)
     const { data, error } = await resend.emails.send({
-      from,
-      to,
+      from: brandedFrom(),
+      to: email,
       subject,
-      html,
+      html: `${html}${footer.html}`,
+      headers: listUnsubscribeHeaders(origin, email),
     })
 
     if (error) {
