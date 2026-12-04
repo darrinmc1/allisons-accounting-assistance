@@ -1,3 +1,4 @@
+import { KeepInformedPopup } from "@/components/keep-informed-popup"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { ClerkProvider } from "@clerk/nextjs"
@@ -113,7 +114,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
         </footer>
         </ClerkProvider>
-      </body>
+      <KeepInformedPopup />
+</body>
     </html>
   )
 }
