@@ -1,7 +1,11 @@
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-/** Address already published on /terms and /contact. Env overrides it. */
-const PUBLISHED_FALLBACK = "hello@allisonsaccounting.com"
+/**
+ * No inbox address is published by default: allisonsaccounting.com is not a
+ * domain we own, and contact goes through the /contact form. Set
+ * NEXT_PUBLIC_SUPPORT_EMAIL only to an address on a domain we own.
+ */
+const PUBLISHED_FALLBACK = ""
 
 function isSafeEmail(value: string): boolean {
   if (!EMAIL_RE.test(value)) return false

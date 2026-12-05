@@ -6,9 +6,9 @@ import {
 } from "@/lib/email/suppression"
 
 export const SITE_BRAND = "Allison's Accounting Assistance"
-export const DEFAULT_ORIGIN = "https://allisonsaccounting.com"
+export const DEFAULT_ORIGIN = "https://allisons-one.vercel.app"
 export const DEFAULT_FROM = "Allison's Accounting Assistance <allisons@send.ttpn.com.au>"
-export const CONTACT_EMAIL = "hello@allisonsaccounting.com"
+export const CONTACT_EMAIL = "admin@ttpn.com.au"
 
 const PREVIEW_KEY = "allisons-preview-unsubscribe"
 

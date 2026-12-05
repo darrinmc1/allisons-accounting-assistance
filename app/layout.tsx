@@ -86,10 +86,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <div>
                 <h3 className="font-bold text-sm uppercase tracking-wider text-slate-500 mb-4">Empire-HQ</h3>
                 <ul className="space-y-3">
-                  <li><a href="https://moneymastery.com" className="text-sm text-slate-600 hover:text-slate-900">Money Mastery</a></li>
-                  <li><a href="https://pm101topro.com" className="text-sm text-slate-600 hover:text-slate-900">PM101toPro</a></li>
-                  <li><a href="https://aiforsmb.com" className="text-sm text-slate-600 hover:text-slate-900">AI for SMB</a></li>
-                  <li><a href="https://peelboss.com" className="text-sm text-slate-600 hover:text-slate-900">Peel Boss</a></li>
+                  <li><a href="https://moneymastery.vercel.app" className="text-sm text-slate-600 hover:text-slate-900">Money Mastery</a></li>
+                  <li><a href="https://www.pm101topro.com" className="text-sm text-slate-600 hover:text-slate-900">PM101toPro</a></li>
+                  <li><a href="https://aiforsmb.com.au" className="text-sm text-slate-600 hover:text-slate-900">AI for SMB</a></li>
+                  <li><a href="https://bethetopbanana.com" className="text-sm text-slate-600 hover:text-slate-900">Be the Top Banana</a></li>
                 </ul>
               </div>
               <div>
@@ -99,6 +99,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   <li><Link href="/contact" className="text-sm text-slate-600 hover:text-slate-900">Contact</Link></li>
                   <li><Link href="/pricing" className="text-sm text-slate-600 hover:text-slate-900">Pricing</Link></li>
                   <li><Link href="/terms" className="text-sm text-slate-600 hover:text-slate-900">Terms</Link></li>
+                  <li><Link href="/refunds" className="text-sm text-slate-600 hover:text-slate-900">Refunds</Link></li>
                   <li><Link href="/privacy" className="text-sm text-slate-600 hover:text-slate-900">Privacy</Link></li>
                   <li><Link href="/cookies" className="text-sm text-slate-600 hover:text-slate-900">Cookies</Link></li>
                 </ul>

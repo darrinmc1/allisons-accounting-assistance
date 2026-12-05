@@ -49,6 +49,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: "/",
       },
     ],
-    sitemap: "https://allisonsaccounting.com/sitemap.xml",
+    sitemap: "https://allisons-one.vercel.app/sitemap.xml",
   }
 }
