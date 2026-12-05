@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { LegalNotice } from "@/components/legal-notice"
 import { MerchantOfRecordDisclosure } from "@/components/merchant-of-record-disclosure"
 import { NotifyForm } from "@/components/notify-form"
@@ -40,7 +41,14 @@ export function BuyButton({
             {supportEmail}
           </a>
         </p>
-      ) : null}
+      ) : (
+        <p className="mt-2 text-xs text-slate-500">
+          Questions about a purchase?{" "}
+          <Link href="/contact" className="font-semibold text-brand-700 hover:text-brand-800">
+            Use the contact form
+          </Link>
+        </p>
+      )}
 
       <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-4">
         <p className="mb-1 text-sm font-semibold text-slate-900">Notify me when checkout opens</p>

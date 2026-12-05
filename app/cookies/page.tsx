@@ -4,8 +4,7 @@ export default function Page() {
   return (
     <CookiesPage
       siteName="Allison's Accounting Assistance"
-      domain="allisonsaccounting.com"
-      supportEmail="hello@allisonsaccounting.com"
+      domain="allisons-one.vercel.app"
     />
   )
 }

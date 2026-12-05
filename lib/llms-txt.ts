@@ -11,11 +11,11 @@ export function renderLlmsTxt(): string {
   const pro = CHECKOUT_OFFERS.pro
   const contact = email
     ? `Contact: ${email}`
-    : "Contact: see /contact. Set NEXT_PUBLIC_SUPPORT_EMAIL to publish a support address."
+    : "Contact: https://allisons-one.vercel.app/contact (contact form)."
 
   return `# Allison's Accounting Assistance
 
-Site: https://allisonsaccounting.com
+Site: https://allisons-one.vercel.app
 ${contact}
 
 This file is for agents and answer engines. Do not invent products, testimonials, prices, or features that are not listed here.
