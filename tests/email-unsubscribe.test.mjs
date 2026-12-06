@@ -25,7 +25,7 @@ test("assertCanEmail fails closed when the list or signing secret is missing, or
   assert.match(source, /EMAIL_UNSUBSCRIBE_SECRET is not set, refusing to send/)
   assert.match(source, /no durable suppression list configured, refusing to send/)
   assert.match(source, /suppression list unreachable, refusing to send/)
-  assert.match(source, /if \(await isSuppressedDurable\(email\)\) return false/)
+  assert.match(source, /if \(categoryBlocked\(category, scope\)\) return false/)
   assert.ok(source.includes("return false"), "must return false rather than send")
 })
 
@@ -62,7 +62,7 @@ test("the unsubscribe route never confirms an opt-out it did not store", () => {
   assert.match(route, /status: 503/)
   assert.match(route, /suppressDurable/)
   assert.ok(
-    route.indexOf("suppressDurable") < route.indexOf("{ ok: true }"),
+    route.indexOf("suppressDurable") < route.indexOf("{ ok: true"),
     "the durable write must happen before the success response",
   )
 })
@@ -98,4 +98,45 @@ test("visitor-facing sends go through sendWelcome or the same fail-closed gate",
     assert.match(sendEmail, /assertCanEmail/)
     assert.match(sendEmail, /listUnsubscribeHeaders/)
   }
+})
+
+test("assertCanEmail takes a category: transactional always sends, helpful is blocked only by 'all', marketing by either", () => {
+  const source = read("lib/email/unsubscribe.ts")
+  assert.match(source, /export type EmailCategory = "transactional" \| "helpful" \| "marketing"/)
+  assert.match(source, /export async function assertCanEmail\(email: string, category: EmailCategory\)/)
+  assert.match(source, /if \(category === "transactional"\) return true/)
+  assert.match(source, /if \(category === "marketing"\) return true/)
+  assert.match(source, /return scope === "all"/)
+})
+
+test("the unsubscribe page offers marketing-only and stop-all, and one-click maps to all", () => {
+  const route = read("app/api/unsubscribe/route.ts")
+  assert.match(route, /parseScope\(body\.scope\)/)
+  assert.match(route, /if \(oneClick\) scope = "all"/)
+  assert.match(route, /suppressDurable\(\s*email,[\s\S]*?scope,\s*\)/)
+  const pages = [
+    "app/unsubscribe/page.tsx",
+    "app/(marketing)/unsubscribe/page.tsx",
+    "components/unsubscribe-form.tsx",
+  ].map(maybe).join("\n")
+  assert.match(pages, /Stop offers and sales emails/)
+  assert.match(pages, /Stop all emails/)
+  assert.match(pages, /JSON\.stringify\(\{ email, token, scope \}\)/)
+})
+
+test("suppression stores scope and only a signup lifts it", () => {
+  const mod = read("lib/email/suppression.ts")
+  assert.match(mod, /select=email,scope/)
+  assert.match(mod, /export async function liftSuppression\(/)
+  assert.match(mod, /method: "DELETE"/)
+  assert.match(mod, /scope: parseScope\(scope\)/)
+  const subscribe = read("app/api/subscribe/route.ts")
+  assert.match(subscribe, /await liftSuppressionOnSignup\(/)
+  const unsubscribe = read("app/api/unsubscribe/route.ts")
+  assert.doesNotMatch(unsubscribe, /liftSuppression/)
+})
+
+test("welcome mail is tagged helpful", () => {
+  const emailTs = read("lib/email.ts")
+  assert.match(emailTs, /assertCanEmail\(args\.email, "helpful"\)/)
 })

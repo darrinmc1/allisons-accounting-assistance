@@ -46,7 +46,7 @@ async function send(options: {
 }
 
 export async function sendWelcome(args: { email: string; name?: string }): Promise<SendResult> {
-  const allowed = await assertCanEmail(args.email)
+  const allowed = await assertCanEmail(args.email, "helpful")
   if (!allowed) return { ok: false, reason: "suppressed_or_unconfigured" }
 
   const origin = siteOrigin()
@@ -72,6 +72,7 @@ export async function sendWelcome(args: { email: string; name?: string }): Promi
   })
 }
 
+// Internal: goes to the site owner (NOTIFY_EMAIL), never a visitor, so it is not gated.
 export async function sendAdminNotification(args: {
   kind: string
   payload: Record<string, unknown>
