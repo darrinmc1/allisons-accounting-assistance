@@ -36,7 +36,7 @@ export async function POST(request: Request) {
     if (!email) {
       return NextResponse.json({ error: "A valid email address is required" }, { status: 400 })
     }
-    if (!(await assertCanEmail(email))) {
+    if (!(await assertCanEmail(email, "marketing"))) {
       return NextResponse.json({ error: "That address cannot be emailed just now." }, { status: 403 })
     }
     const origin = siteOrigin()

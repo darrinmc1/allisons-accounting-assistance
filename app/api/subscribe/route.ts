@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { Resend } from "resend"
 import { sendWelcome } from "@/lib/email"
+import { liftSuppressionOnSignup } from "@/lib/email/suppression"
 
 const resend = process.env.RESEND_API_KEY
   ? new Resend(process.env.RESEND_API_KEY)
@@ -18,6 +19,9 @@ export async function POST(request: Request) {
       )
     }
 
+    // A fresh form submit is fresh consent: lift any earlier unsubscribe so
+    // the welcome and later emails can send again. Nothing else lifts it.
+    await liftSuppressionOnSignup(email)
     // If Resend is configured, send a welcome / confirmation email
     if (resend) {
       await sendWelcome({ email })
